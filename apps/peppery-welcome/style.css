@@ -1,0 +1,76 @@
+/* Peppery PC — tema de apresentação GTK 4, versão 0.1-dev */
+.peppery-window, .peppery-window scrolledwindow, .peppery-window viewport {
+    background: #050708;
+    color: #e8f1e8;
+}
+.main { background: #050708; }
+.header {
+    padding: 12px 15px 18px;
+    border-bottom: 2px solid #bd1c27;
+}
+.logo {
+    font-family: monospace;
+    font-size: 66px;
+    font-weight: 900;
+    letter-spacing: 6px;
+    color: #f0202c;
+}
+.subtitle {
+    color: #3bfa73;
+    font-family: monospace;
+    font-weight: 800;
+    font-size: 17px;
+}
+.green, .red, .section-title, .field-name, .field-value, .hint,
+.quote, .footer, .status {font-family: monospace;}
+.green {color:#45ff77;font-weight:bold;}
+.red {color:#ff3342;font-weight:bold;}
+.panel {
+    background: #090e0b;
+    border: 1px solid #257b43;
+    border-radius: 10px;
+    padding: 20px;
+}
+.section-title {
+    font-size: 17px;
+    font-weight: 800;
+    color: #42fb76;
+}
+.field-name {color:#45ef75;font-weight:700;font-size:13px;}
+.field-value {color:#f3f8f3;font-size:13px;}
+.quote {
+    border: 1px solid #be2229;
+    border-radius: 5px;
+    padding: 13px;
+    color: #efefef;
+}
+.hint {color:#97b3a0;font-size:12px;}
+.mascot-fallback {font-size:160px;}
+.action-button {
+    min-height: 45px;
+    min-width: 210px;
+    background: #121b16;
+    color: #e4f4e8;
+    border: 1px solid #29af56;
+    border-radius: 6px;
+    padding: 8px 14px;
+    font-family: monospace;
+    font-size: 13px;
+    font-weight: 700;
+}
+.action-button:hover, .tool-button:hover {
+    background: #263b2c;
+    border-color: #58ff88;
+}
+.action-button:active, .tool-button:active {background: #4c1b22;}
+.tool-button {
+    background: #131414;
+    color: #ff5d65;
+    border: 1px solid #9a252b;
+    border-radius: 6px;
+    padding: 10px 12px;
+    font-family: monospace;
+    font-weight: 700;
+}
+.footer {color:#44ff77;font-size:12px;}
+.status {color:#b1d9b7;font-size:11px;}
