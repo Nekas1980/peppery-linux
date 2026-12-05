@@ -15,6 +15,9 @@ required=(
   "config/branding/etc/peppery-release"
   "scripts/bootstrap-host.sh"
   "scripts/build.sh"
+  "apps/peppery-welcome/peppery_motd.py"
+  "config/motd/peppery-enable-motd.sh"
+  "scripts/install-peppery-motd.sh"
 )
 
 for path in "${required[@]}"; do
@@ -51,10 +54,18 @@ if data["architecture"] != "amd64":
 print("  OK   image-definitions/peppery-amd64.yaml")
 PY
 
+echo
+echo "[Peppery] Sintaxe Python (compileall)"
+python3 -m compileall -q apps/peppery-welcome || failed=1
+
+echo
+echo "[Peppery] Testes automáticos"
+python3 -m unittest discover -s tests -v || failed=1
+
 if command -v shellcheck >/dev/null 2>&1; then
   echo
   echo "[Peppery] ShellCheck"
-  shellcheck scripts/*.sh
+  shellcheck -x scripts/*.sh config/motd/*.sh
   echo "  OK   scripts shell"
 else
   echo

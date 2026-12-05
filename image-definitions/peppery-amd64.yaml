@@ -66,9 +66,20 @@ customization:
     make-dirs:
       - path: /usr/local/share/peppery
         permissions: 0755
+      - path: /usr/local/share/peppery/welcome
+        permissions: 0755
     copy-file:
       - source: ../config/branding/etc/peppery-release
         destination: /etc/peppery-release
+      # Ecrã de boas-vindas no terminal (MOTD), mostrado uma vez por login.
+      - source: ../apps/peppery-welcome/peppery_motd.py
+        destination: /usr/local/share/peppery/welcome/peppery_motd.py
+      - source: ../apps/peppery-welcome/system_info.py
+        destination: /usr/local/share/peppery/welcome/system_info.py
+      - source: ../config/motd/peppery-enable-motd.sh
+        destination: /usr/local/sbin/peppery-enable-motd
+    execute:
+      - path: /usr/local/sbin/peppery-enable-motd
 
 artifacts:
   img:
