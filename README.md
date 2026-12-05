@@ -4,9 +4,9 @@
 
 1. **Programação e bases de dados**
 2. **Forense digital**
-3. **Cibersegurança, SOC e laboratório de pentesting autorizado**
+3. **Red Team, Blue Team e Purple Team no mesmo sistema**
 
-A ideia é construir uma workstation técnica própria, reproduzível e modular, sem transformar a base Ubuntu numa cópia instável do Kali Linux.
+A ideia é construir uma workstation técnica própria, reproduzível e modular — com as três vertentes de segurança e um ambiente de programação completo na mesma máquina — sem transformar a base Ubuntu numa cópia instável do Kali Linux.
 
 ## Base técnica
 
@@ -26,8 +26,9 @@ Peppery Linux
 ├── Dev
 ├── Data
 ├── Digital Forensics
-├── SOC / Network Analysis
-└── Pentest Lab (opcional)
+├── Red Team      (profiles/red.list)
+├── Blue Team     (profiles/blue.list)
+└── Purple Team   (profiles/purple.list — liga red + blue)
 ```
 
 ### Core
@@ -42,11 +43,20 @@ PostgreSQL, MariaDB e SQLite.
 ### Digital Forensics
 Sleuth Kit, Autopsy, TestDisk/PhotoRec, GNU ddrescue, Foremost, ExifTool, YARA e Binwalk.
 
-### SOC / Network Analysis
-Wireshark, tshark, tcpdump, Nmap, Suricata, auditd e futura integração Wazuh.
+### Red Team
+Reconhecimento, testes de aplicações web, ataques de senha e pós-exploração:
+Nmap, Masscan, Gobuster, ffuf, Nikto, SQLMap, Hydra, John the Ripper, Hashcat,
+Impacket. Perfil opcional, para formação e testes autorizados.
 
-### Pentest Lab
-Perfil opcional para ambientes de formação e testes autorizados, com Nmap, Hydra, John the Ripper, Hashcat, SQLMap, Nikto e Gobuster.
+### Blue Team
+Captura e análise de rede, IDS, logs, auditoria e deteção de intrusão em
+host: Wireshark, tshark, tcpdump, Suricata, auditd, fail2ban, CrowdSec,
+rkhunter, chkrootkit, Lynis, ClamAV. Futura integração com Wazuh.
+
+### Purple Team
+A camada que liga as duas anteriores: correr um ataque com as ferramentas
+red e confirmar a deteção no lado blue, no mesmo sistema. Consulta
+`docs/SECURITY_LAB.md` para o fluxo de trabalho completo.
 
 ## Estrutura do repositório
 
@@ -67,8 +77,11 @@ peppery-linux/
 │   ├── dev.list
 │   ├── data.list
 │   ├── forensics.list
-│   ├── soc.list
-│   └── pentest.list
+│   ├── red.list
+│   ├── blue.list
+│   ├── purple.list
+│   ├── soc.list       (legado)
+│   └── pentest.list   (legado)
 ├── scripts/
 │   ├── bootstrap-host.sh
 │   ├── build.sh
@@ -161,18 +174,12 @@ para gestão de casos, evidência, hashes, logs, cadeia de custódia e relatóri
 
 Consulta `docs/FORENSICS.md`.
 
-## Wazuh e laboratório de segurança
+## Laboratório de segurança (Red/Blue/Purple)
 
-O Peppery será preparado para integração com Wazuh, mantendo Kali como uma máquina de laboratório independente quando necessário.
-
-```text
-Peppery Linux ----\
-                  >---- Wazuh Manager / Dashboard
-Kali Lab --------/
-Outros hosts ----/
-```
-
-Consulta `docs/SECURITY_LAB.md`.
+Consulta `docs/SECURITY_LAB.md` para os perfis `red`, `blue` e `purple`, e
+`docs/SOC_STACK.md` para a central de logs (Elasticsearch/Kibana/Logstash)
+numa VM Proxmox dedicada, que recebe logs de todas as VMs do laboratório
+(e, mais tarde, de um Wazuh Manager).
 
 ## Segurança e utilização
 

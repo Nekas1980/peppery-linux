@@ -14,7 +14,8 @@ Uso:
   peppery-profile.sh install <perfil> [perfil...]
 
 Perfis atuais:
-  core dev data forensics soc pentest
+  core dev data forensics red blue purple
+  (soc e pentest mantidos por compatibilidade; ver docs/SECURITY_LAB.md)
 EOF
 }
 

@@ -1,0 +1,42 @@
+# Peppery Red Team — reconhecimento, ataques de senha e testes de aplicações web
+# Só pacotes do repositório oficial Ubuntu (universe incluído), confirmados.
+# Metasploit, SecLists, exploitdb/searchsploit e BloodHound não têm pacote
+# Ubuntu: instalam-se a partir da fonte oficial do projeto.
+# Ver docs/SECURITY_LAB.md -> "Ferramentas de fonte oficial (fora da imagem base)".
+
+# Reconhecimento de rede e serviços
+dnsutils
+ike-scan
+ldap-utils
+masscan
+nbtscan
+nmap
+onesixtyone
+snmp
+whois
+
+# Aplicações web
+dirb
+ffuf
+gobuster
+nikto
+sqlmap
+sslscan
+testssl.sh
+wfuzz
+
+# Ataques de senha
+hashcat
+hydra
+john
+medusa
+
+# Pós-exploração e protocolos Windows/AD
+python3-impacket
+smbclient
+
+# Rede local / pivoting
+netcat-openbsd
+proxychains4
+socat
+yersinia
