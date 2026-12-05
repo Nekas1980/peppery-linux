@@ -75,12 +75,12 @@
 
 ## Fase 7 — Identidade Peppery
 
-- [ ] Nome e versão apresentados no sistema.
+- [x] Nome e versão apresentados no sistema (`/etc/peppery-release`).
 - [ ] Wallpaper.
 - [ ] Logótipo.
 - [ ] Tema.
 - [ ] Ecrã de login.
-- [ ] Terminal de boas-vindas.
+- [x] Terminal de boas-vindas (`peppery_motd.py`, MOTD integrado na imagem).
 - [ ] Aplicação Peppery Control Center.
 - [ ] Informação de suporte e versão.
 
