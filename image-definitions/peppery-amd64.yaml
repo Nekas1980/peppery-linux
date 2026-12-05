@@ -83,8 +83,13 @@ customization:
         destination: /usr/local/sbin/peppery-install-kernel
       - source: ../config/apt/peppery-no-ubuntu-kernel.pref
         destination: /etc/apt/preferences.d/peppery-no-ubuntu-kernel.pref
+      # Consola série: o GRUB final só é gerado depois desta customização
+      # manual, por isso dá para editar /etc/default/grub aqui.
+      - source: ../config/boot/peppery-enable-serial-console.sh
+        destination: /usr/local/sbin/peppery-enable-serial-console
     execute:
       - path: /usr/local/sbin/peppery-install-kernel
+      - path: /usr/local/sbin/peppery-enable-serial-console
 
 artifacts:
   img:

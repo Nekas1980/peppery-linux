@@ -16,6 +16,7 @@ required=(
   "scripts/bootstrap-host.sh"
   "scripts/build.sh"
   "scripts/build-kernel.sh"
+  "config/boot/peppery-enable-serial-console.sh"
   "kernel/kernel.env"
   "kernel/verify_config.py"
   "config/kernel/peppery-install-kernel.sh"
