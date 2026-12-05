@@ -15,6 +15,11 @@ required=(
   "config/branding/etc/peppery-release"
   "scripts/bootstrap-host.sh"
   "scripts/build.sh"
+  "scripts/build-kernel.sh"
+  "kernel/kernel.env"
+  "kernel/verify_config.py"
+  "config/kernel/peppery-install-kernel.sh"
+  "config/apt/peppery-no-ubuntu-kernel.pref"
 )
 
 for path in "${required[@]}"; do
@@ -51,10 +56,24 @@ if data["architecture"] != "amd64":
 print("  OK   image-definitions/peppery-amd64.yaml")
 PY
 
+echo
+echo "[Peppery] Kernel: sintaxe dos fragmentos de configuração"
+python3 kernel/verify_config.py --lint kernel/config/*.config || failed=1
+
+if grep -Eq '^kernel:' image-definitions/peppery-amd64.yaml; then
+  echo "  ERRO a imagem não deve definir 'kernel:' (instalaria o kernel Ubuntu)"
+  failed=1
+fi
+
+if [[ ! -x config/kernel/peppery-install-kernel.sh ]]; then
+  echo "  ERRO config/kernel/peppery-install-kernel.sh tem de ser executável"
+  failed=1
+fi
+
 if command -v shellcheck >/dev/null 2>&1; then
   echo
   echo "[Peppery] ShellCheck"
-  shellcheck scripts/*.sh
+  shellcheck -x scripts/*.sh config/kernel/*.sh
   echo "  OK   scripts shell"
 else
   echo

@@ -7,7 +7,9 @@ on:
     paths:
       - "image-definitions/**"
       - "config/**"
+      - "kernel/**"
       - "scripts/build.sh"
+      - "scripts/build-kernel.sh"
       - "scripts/check.sh"
       - ".github/workflows/build-image.yml"
 
@@ -21,7 +23,7 @@ concurrency:
 jobs:
   build-image:
     runs-on: ubuntu-24.04
-    timeout-minutes: 180
+    timeout-minutes: 240
 
     steps:
       - name: Checkout
@@ -46,6 +48,29 @@ jobs:
             socat \
             python3-pil \
             zstd
+
+      - name: Install kernel build dependencies
+        run: |
+          sudo apt-get install -y \
+            build-essential bc bison flex cpio kmod rsync \
+            libelf-dev libdw-dev libssl-dev debhelper \
+            curl gnupg xz-utils
+
+      - name: Restore Peppery kernel packages from cache
+        id: kernel-cache
+        uses: actions/cache@v4
+        with:
+          path: build/kernel/out
+          key: peppery-kernel-${{ hashFiles('kernel/**', 'scripts/build-kernel.sh') }}
+
+      - name: Build Peppery kernel (kernel.org, verified with PGP)
+        if: steps.kernel-cache.outputs.cache-hit != 'true'
+        run: bash scripts/build-kernel.sh all
+
+      - name: Show Peppery kernel
+        run: |
+          cat build/kernel/out/KERNEL_RELEASE
+          cat build/kernel/out/SHA256SUMS
 
       - name: Install ubuntu-image
         run: |
@@ -118,6 +143,12 @@ jobs:
 
           tail -n 200 build/test/qemu-boot.log || true
 
+          if grep -Eq 'Linux version [0-9.]+-peppery' build/test/qemu-boot.log; then
+            echo "Peppery kernel confirmed in serial log."
+          else
+            echo "::warning::Peppery kernel version string not found in serial log."
+          fi
+
           if grep -Eiq 'Linux version|systemd|Ubuntu|GRUB' build/test/qemu-boot.log; then
             echo "PEPPERY_QEMU_BOOT_EVIDENCE=found" >> "$GITHUB_ENV"
             echo "Boot evidence detected in QEMU serial output."
@@ -150,6 +181,8 @@ jobs:
             build/out/partition-table.txt
             build/test/qemu-boot.log
             build/test/peppery-boot.png
+            build/kernel/out/config-*
+            build/kernel/out/KERNEL_RELEASE
           if-no-files-found: error
           compression-level: 0
           retention-days: 14
@@ -160,8 +193,9 @@ jobs:
             echo "## Peppery Linux image build"
             echo
             echo "- Version: 0.1.0-dev"
-            echo "- Base: Ubuntu 26.04 LTS (Resolute)"
+            echo "- Base: Ubuntu 26.04 LTS (Resolute) userland"
+            echo "- Kernel: $(cat build/kernel/out/KERNEL_RELEASE) (kernel.org, sem patches Ubuntu)"
             echo "- Architecture: amd64"
-            echo "- QEMU serial evidence: `$PEPPERY_QEMU_BOOT_EVIDENCE`"
+            echo "- QEMU serial evidence: ${PEPPERY_QEMU_BOOT_EVIDENCE}"
             echo "- Download: Actions > this workflow run > Artifacts"
           } >> "$GITHUB_STEP_SUMMARY"

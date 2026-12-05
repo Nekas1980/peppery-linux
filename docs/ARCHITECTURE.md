@@ -4,7 +4,9 @@
 
 Peppery Linux parte do Ubuntu 26.04 LTS (Resolute), inicialmente para amd64.
 
-A distribuição não pretende criar um kernel novo. A primeira fase constrói uma distribuição derivada, utilizando o kernel e os repositórios Ubuntu e adicionando configuração, pacotes, identidade e componentes Peppery.
+O espaço de utilizador (apt, systemd, desktop) vem dos repositórios Ubuntu.
+
+O kernel **não** vem do Ubuntu: é o kernel Peppery, compilado a partir do código oficial do kernel.org (série 6.18 LTS), sem patches Ubuntu, com configuração própria e hardening verificado em cada build. Consulta `docs/KERNEL.md`.
 
 ## 2. Estratégia de imagem
 
@@ -16,9 +18,13 @@ A definição principal encontra-se em:
 
 ## 3. Camadas
 
+### Peppery Kernel
+
+Kernel kernel.org 6.18 LTS com configuração Peppery (VM, forense, SOC, hardening).
+
 ### Ubuntu Base
 
-Responsável por kernel, boot, apt, systemd, drivers e componentes fundamentais.
+Responsável por boot (GRUB), apt, systemd e componentes fundamentais.
 
 ### Peppery Core
 
