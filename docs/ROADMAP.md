@@ -45,24 +45,39 @@
 - [ ] Criar exercícios e datasets de laboratório.
 - [ ] Gerar relatório técnico de caso.
 
-## Fase 4 — SOC / Blue Team
+## Fase 4 — Blue Team
 
-- [x] Criar perfil SOC inicial.
-- [ ] Integrar Wazuh Agent.
+- [x] Criar perfil SOC inicial (legado).
+- [x] Reorganizar em `profiles/blue.list` (Suricata, auditd, fail2ban,
+      CrowdSec, rkhunter, chkrootkit, Lynis, ClamAV, AIDE).
+- [x] Documentar central de logs Elasticsearch/Kibana/Logstash numa VM
+      Proxmox dedicada (`docs/SOC_STACK.md`, `scripts/provision-elastic-vm.sh`).
+- [ ] Integrar Wazuh Agent (fonte oficial, ver docs/SECURITY_LAB.md).
 - [ ] Documentar ligação a Wazuh Manager/Dashboard.
 - [ ] Criar configuração Suricata Peppery.
 - [ ] Criar laboratório de análise PCAP.
 - [ ] Criar exercícios de logs e deteção.
-- [ ] Avaliar Zeek para telemetria de rede.
+- [ ] Avaliar Zeek para telemetria de rede (repositório oficial OBS).
 
-## Fase 5 — Pentest Lab
+## Fase 5 — Red Team
 
-- [x] Criar perfil opcional inicial.
+- [x] Criar perfil opcional inicial (pentest, legado).
+- [x] Reorganizar em `profiles/red.list` (recon, web, senhas, pós-exploração).
 - [ ] Validar ferramentas em ambiente isolado.
 - [ ] Criar documentação de laboratório autorizado.
-- [ ] Criar rede virtual Peppery + Kali + alvos.
+- [ ] Criar rede virtual Peppery + VM(s) alvo (Metasploitable/DVWA) + Elastic.
 - [ ] Criar CTFs locais.
 - [ ] Separar ferramentas ofensivas avançadas da imagem base.
+- [ ] Documentar instalação do Metasploit, SecLists, exploitdb e BloodHound
+      (fonte oficial, fora da imagem base).
+
+## Fase 5.5 — Purple Team
+
+- [x] Criar `profiles/purple.list` e o fluxo de trabalho em
+      `docs/SECURITY_LAB.md`.
+- [ ] Criar um exercício guiado: ataque (red) -> deteção (blue) -> gap
+      documentado -> correção (nova regra Suricata ou dashboard Kibana).
+- [ ] Repetir o exercício para 3-5 técnicas MITRE ATT&CK diferentes.
 
 ## Fase 6 — Programação e Dados
 

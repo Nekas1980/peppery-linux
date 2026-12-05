@@ -28,13 +28,27 @@ Inclui inicialmente:
 
 > Nota: o pacote `autopsy` disponível nos repositórios Ubuntu é a linha clássica 2.x. A integração de uma versão moderna do Autopsy será tratada separadamente numa fase posterior, sem substituir pacotes do sistema de forma insegura.
 
-### soc
-Análise de rede, captura de tráfego, IDS e auditoria.
+### red
+Red Team: reconhecimento, testes de aplicações web, ataques de senha,
+pós-exploração. Ver `docs/SECURITY_LAB.md`.
 
-### pentest
-Ferramentas de laboratório para testes de segurança autorizados.
+### blue
+Blue Team: captura e análise de rede, IDS (Suricata), logs, auditoria,
+firewall/resposta automática (fail2ban, CrowdSec) e deteção de intrusão em
+host. Ver `docs/SECURITY_LAB.md`.
 
-Este perfil não é instalado por defeito. Deve ser utilizado apenas em sistemas, redes e aplicações para os quais exista autorização.
+### purple
+Liga o red ao blue: ferramentas de correlação e organização (jq, tmux,
+Python). Instala-se sempre junto com `red` e `blue`. Ver o fluxo de
+trabalho completo em `docs/SECURITY_LAB.md`.
+
+### soc / pentest (legado)
+Versões mais antigas e mais pequenas de `blue` e `red`, mantidas por
+compatibilidade. Usar `blue`/`red` em novas instalações.
+
+Nenhum destes quatro perfis (red, blue, purple, soc, pentest) é instalado
+por defeito. Devem ser utilizados apenas em sistemas, redes e aplicações
+para os quais exista autorização explícita.
 
 ## Utilização
 

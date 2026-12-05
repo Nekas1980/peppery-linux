@@ -1,0 +1,35 @@
+# Peppery Blue Team — deteção, monitorização, hardening e resposta a incidentes
+# Só pacotes do repositório oficial Ubuntu (universe incluído), confirmados.
+# Zeek e o agente Wazuh não têm pacote Ubuntu: instalam-se a partir do
+# repositório oficial do projeto. Ver docs/SECURITY_LAB.md.
+
+# Captura e análise de rede / IDS
+suricata
+suricata-update
+tcpdump
+tshark
+wireshark
+
+# Logs e auditoria
+auditd
+rsyslog
+sysstat
+
+# Firewall e resposta automática
+crowdsec
+fail2ban
+ufw
+
+# Deteção de intrusão em host / integridade
+aide
+chkrootkit
+lynis
+rkhunter
+
+# Antivírus / deteção de malware
+clamav
+clamav-daemon
+
+# Endurecimento e verificação de configuração
+inotify-tools
+ssh-audit

@@ -1,0 +1,8 @@
+# Peppery Purple Team — liga o red ao blue no mesmo sistema
+# Instala-se sempre em conjunto com red + blue (ver scripts/peppery-profile.sh
+# e scripts/peppery-purple.sh). Sem pacotes de ataque/deteção próprios:
+# só as ferramentas que servem para correlacionar os dois lados.
+jq
+python3-pip
+python3-venv
+tmux
