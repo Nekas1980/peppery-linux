@@ -1,10 +1,11 @@
 name: peppery-linux-amd64
 display-name: Peppery Linux 0.1 amd64
-revision: 2
+revision: 3
 architecture: amd64
 series: resolute
 class: preinstalled
-kernel: linux-image-generic
+# Sem 'kernel:' -> o ubuntu-image não instala o kernel Ubuntu.
+# O kernel Peppery (kernel.org 6.18 LTS) é instalado em customization.manual.
 
 gadget:
   url: https://github.com/canonical/pc-gadget
@@ -54,6 +55,8 @@ customization:
     - name: python3-pip
     - name: build-essential
     - name: ca-certificates
+    - name: initramfs-tools
+    - name: kmod
     - name: grub-efi-amd64
     - name: grub-efi-amd64-bin
     - name: grub-efi-amd64-signed
@@ -66,9 +69,27 @@ customization:
     make-dirs:
       - path: /usr/local/share/peppery
         permissions: 0755
+      - path: /tmp/peppery-kernel
+        permissions: 0755
     copy-file:
       - source: ../config/branding/etc/peppery-release
         destination: /etc/peppery-release
+      # Kernel Peppery: gerado por `make kernel` em build/kernel/out/
+      - source: ../build/kernel/out/linux-image-peppery.deb
+        destination: /tmp/peppery-kernel/linux-image-peppery.deb
+      - source: ../build/kernel/out/linux-headers-peppery.deb
+        destination: /tmp/peppery-kernel/linux-headers-peppery.deb
+      - source: ../config/kernel/peppery-install-kernel.sh
+        destination: /usr/local/sbin/peppery-install-kernel
+      - source: ../config/apt/peppery-no-ubuntu-kernel.pref
+        destination: /etc/apt/preferences.d/peppery-no-ubuntu-kernel.pref
+      # Consola série: o GRUB final só é gerado depois desta customização
+      # manual, por isso dá para editar /etc/default/grub aqui.
+      - source: ../config/boot/peppery-enable-serial-console.sh
+        destination: /usr/local/sbin/peppery-enable-serial-console
+    execute:
+      - path: /usr/local/sbin/peppery-install-kernel
+      - path: /usr/local/sbin/peppery-enable-serial-console
 
 artifacts:
   img:

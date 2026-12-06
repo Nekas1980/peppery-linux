@@ -31,6 +31,22 @@
 - [ ] Confirmar kernel, rede, systemd e desktop.
 - [ ] Registar erros e correções.
 
+## Fase 2.5 — Kernel Peppery (independente do Ubuntu)
+
+- [x] Escolher série LTS do kernel.org (6.18, suporte até dez/2028).
+- [x] Download com verificação PGP (Torvalds / Kroah-Hartman via WKD).
+- [x] Configuração própria a partir de `x86_64_defconfig` + fragmentos Peppery.
+- [x] Verificação automática das opções pedidas (`verify_config.py`).
+- [x] Hardening KSPP, LSM (AppArmor, Yama, Landlock, Lockdown, BPF).
+- [x] Pacotes `.deb` reprodutíveis (`make kernel`).
+- [x] Remover `linux-image-generic` da imagem e bloquear kernels Ubuntu no apt.
+- [x] Compilar o kernel no CI com cache.
+- [ ] Arrancar a imagem com o kernel Peppery numa VM Proxmox.
+- [ ] Ativar `console=ttyS0` para o log de arranque no CI.
+- [ ] Assinar kernel/GRUB com chave própria (MOK) para Secure Boot.
+- [ ] Medir tempo de arranque e memória vs. kernel Ubuntu (para o relatório).
+- [ ] Perfil de hardware físico (GPU, Wi-Fi, `linux-firmware`).
+
 ## Fase 3 — Digital Forensics
 
 - [x] Criar manifesto inicial de ferramentas forenses.

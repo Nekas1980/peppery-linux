@@ -1,0 +1,7 @@
+# Peppery Linux usa o seu próprio kernel (kernel.org, 6.18 LTS).
+# Impede que o apt volte a instalar kernels do arquivo Ubuntu.
+# linux-libc-dev e linux-firmware NÃO são bloqueados (são precisos).
+Explanation: Peppery: bloquear kernels Ubuntu
+Package: linux-image-* linux-modules-* linux-generic* linux-headers-generic* linux-signed-* linux-virtual* linux-kvm*
+Pin: release o=Ubuntu
+Pin-Priority: -1

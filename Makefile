@@ -1,4 +1,4 @@
-.PHONY: bootstrap check build clean profiles profile-show profile-install
+.PHONY: bootstrap check build clean profiles profile-show profile-install kernel kernel-config kernel-clean
 
 bootstrap:
 	sudo bash scripts/bootstrap-host.sh
@@ -8,6 +8,16 @@ check:
 
 build: check
 	bash scripts/build.sh
+
+# Kernel Peppery (kernel.org 6.18 LTS, sem patches Ubuntu)
+kernel:
+	bash scripts/build-kernel.sh all
+
+kernel-config:
+	bash scripts/build-kernel.sh config
+
+kernel-clean:
+	rm -rf build/kernel
 
 profiles:
 	bash scripts/peppery-profile.sh list

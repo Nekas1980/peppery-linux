@@ -25,6 +25,23 @@ apt-get install -y \
   python3 \
   python3-yaml
 
+echo "[Peppery] A instalar dependências para compilar o kernel..."
+apt-get install -y \
+  build-essential \
+  bc \
+  bison \
+  flex \
+  cpio \
+  kmod \
+  rsync \
+  libelf-dev \
+  libdw-dev \
+  libssl-dev \
+  debhelper \
+  curl \
+  gnupg \
+  xz-utils
+
 if ! command -v snap >/dev/null 2>&1; then
   echo "Erro: snap não ficou disponível."
   exit 1

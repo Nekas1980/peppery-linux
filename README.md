@@ -10,7 +10,8 @@ A ideia é construir uma workstation técnica própria, reproduzível e modular,
 
 ## Base técnica
 
-- Base: Ubuntu 26.04 LTS
+- Base: Ubuntu 26.04 LTS (espaço de utilizador)
+- Kernel: **Peppery 6.18 LTS**, compilado do kernel.org sem patches Ubuntu (ver `docs/KERNEL.md`)
 - Arquitetura inicial: amd64
 - Ambiente gráfico: Ubuntu Desktop Minimal
 - Motor de imagem: Canonical `ubuntu-image`
@@ -55,8 +56,13 @@ peppery-linux/
 ├── .github/workflows/
 ├── config/
 │   └── branding/
+├── kernel/
+│   ├── kernel.env
+│   ├── verify_config.py
+│   └── config/*.config
 ├── docs/
 │   ├── ARCHITECTURE.md
+│   ├── KERNEL.md
 │   ├── FORENSICS.md
 │   ├── ROADMAP.md
 │   └── SECURITY_LAB.md
@@ -72,6 +78,7 @@ peppery-linux/
 ├── scripts/
 │   ├── bootstrap-host.sh
 │   ├── build.sh
+│   ├── build-kernel.sh
 │   ├── check.sh
 │   └── peppery-profile.sh
 ├── Makefile
@@ -93,11 +100,14 @@ sudo bash scripts/bootstrap-host.sh
 make check
 ```
 
-## Construir a imagem
+## Construir o kernel e a imagem
 
 ```bash
-make build
+make kernel   # kernel Peppery (kernel.org 6.18 LTS, verificado com PGP)
+make build    # imagem com o kernel Peppery
 ```
+
+Consulta `docs/KERNEL.md`.
 
 Os artefactos são colocados em:
 

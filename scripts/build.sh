@@ -20,6 +20,16 @@ else
   UBUNTU_IMAGE="$(command -v ubuntu-image)"
 fi
 
+KERNEL_OUT="${ROOT_DIR}/build/kernel/out"
+for deb in linux-image-peppery.deb linux-headers-peppery.deb; do
+  if [[ ! -f "${KERNEL_OUT}/${deb}" ]]; then
+    echo "Kernel Peppery em falta: ${KERNEL_OUT}/${deb}"
+    echo "Executa primeiro: make kernel"
+    exit 1
+  fi
+done
+echo "[Peppery] Kernel:    $(cat "${KERNEL_OUT}/KERNEL_RELEASE")"
+
 mkdir -p "${WORK_DIR}" "${OUT_DIR}"
 
 echo "[Peppery] Definição: ${IMAGE_DEF}"
