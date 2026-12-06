@@ -8,9 +8,22 @@ set -e
 GRUB_DEFAULT=/etc/default/grub
 
 if ! grep -q '^GRUB_CMDLINE_LINUX=' "${GRUB_DEFAULT}" 2>/dev/null; then
-  echo 'GRUB_CMDLINE_LINUX="console=tty0 console=ttyS0,115200n8"' >> "${GRUB_DEFAULT}"
+  echo 'GRUB_CMDLINE_LINUX="console=tty0 console=ttyS0,115200n8 ignore_loglevel"' >> "${GRUB_DEFAULT}"
 else
-  sed -i 's/^GRUB_CMDLINE_LINUX=.*/GRUB_CMDLINE_LINUX="console=tty0 console=ttyS0,115200n8"/' "${GRUB_DEFAULT}"
+  sed -i 's/^GRUB_CMDLINE_LINUX=.*/GRUB_CMDLINE_LINUX="console=tty0 console=ttyS0,115200n8 ignore_loglevel"/' "${GRUB_DEFAULT}"
+fi
+
+# GRUB_CMDLINE_LINUX_DEFAULT (tipicamente "quiet splash") é concatenado
+# ANTES de GRUB_CMDLINE_LINUX na linha "linux" final do grub.cfg, por isso
+# o "quiet" baixava o console_loglevel e escondia o próprio banner do
+# kernel ("Linux version ..."), mesmo com a consola série já ligada.
+# "ignore_loglevel" acima garante isso independentemente da ordem, mas
+# limpamos também o quiet/splash: esta é uma distro de laboratório SOC,
+# não um desktop, por isso o arranque verboso é o comportamento desejado.
+if grep -q '^GRUB_CMDLINE_LINUX_DEFAULT=' "${GRUB_DEFAULT}" 2>/dev/null; then
+  sed -i 's/^GRUB_CMDLINE_LINUX_DEFAULT=.*/GRUB_CMDLINE_LINUX_DEFAULT=""/' "${GRUB_DEFAULT}"
+else
+  echo 'GRUB_CMDLINE_LINUX_DEFAULT=""' >> "${GRUB_DEFAULT}"
 fi
 
 if ! grep -q '^GRUB_TERMINAL=' "${GRUB_DEFAULT}" 2>/dev/null; then
